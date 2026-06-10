@@ -1,25 +1,27 @@
-# Student REST API
+# Student REST API + Docker
 
-Цей проект реалізує REST API для керування студентами за допомогою **Flask** та зберігає дані у `students.csv`.
+Цей проект реалізує REST API для керування студентами з використанням Flask та Docker.
 
-## Функціональність
-
-- **GET** /students — отримати всіх студентів
-- **GET** /students/<id> — отримати студента за ID
-- **GET** /students/lastname/<lastname> — отримати студента за прізвищем
-- **POST** /students — створити нового студента
-- **PUT** /students/<id> — повністю оновити дані студента
-- **PATCH** /students/<id> — оновити тільки вік
-- **DELETE** /students/<id> — видалити студента
-
-## Технології
+## Використані технології
 
 - Python + Flask
 - Pandas (для роботи з CSV)
-- Requests (для тестування)
+- Gunicorn (production WSGI сервер)
+- Docker
 
-## Як запустити
+## API Endpoints
 
-1. Активувати віртуальне середовище:
-   ```powershell
-   venv\Scripts\activate
+| Метод   | Endpoint                        | Опис                        |
+|--------|---------------------------------|-----------------------------|
+| GET    | `/students`                     | Отримати всіх студентів     |
+| GET    | `/students/<id>`                | Отримати студента за ID     |
+| GET    | `/students/lastname/<name>`     | Отримати за прізвищем       |
+| POST   | `/students`                     | Створити нового студента    |
+| PUT    | `/students/<id>`                | Повне оновлення             |
+| PATCH  | `/students/<id>`                | Оновити вік                 |
+| DELETE | `/students/<id>`                | Видалити студента           |
+
+## Як запустити локально
+
+```bash
+python app.py
